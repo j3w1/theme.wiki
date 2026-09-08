@@ -1,25 +1,37 @@
-### j3w1 Theme
+### j3w1 UI Theme Spec
 
-**[Usage manual](https://github.com/j3w1/theme/wiki/Home)**
+**[Documentation home](https://github.com/j3w1/theme/wiki/Home)**
 
-**Start**
+**Orientation**
 
-- [01 · Start here](https://github.com/j3w1/theme/wiki/01-Start-here)
-- [02 · Explore the theme](https://github.com/j3w1/theme/wiki/02-Explore-the-theme)
+- [Concepts](https://github.com/j3w1/theme/wiki/Concepts)
+- [Glossary](https://github.com/j3w1/theme/wiki/Glossary)
 
-**Try and create**
+**Use the theme**
 
-- [03 · Try components](https://github.com/j3w1/theme/wiki/03-Try-components)
-- [04 · Try a form workflow](https://github.com/j3w1/theme/wiki/04-Try-a-form-workflow)
-- [05 · Build a sample form](https://github.com/j3w1/theme/wiki/05-Build-a-sample-form)
+- [Web integration](https://github.com/j3w1/theme/wiki/Web-integration)
+- [Agent integration](https://github.com/j3w1/theme/wiki/Agent-integration)
+- [Tokens](https://github.com/j3w1/theme/wiki/Tokens)
+- [Components](https://github.com/j3w1/theme/wiki/Components)
+- [Forms](https://github.com/j3w1/theme/wiki/Forms)
 
-**Share and check**
+**Take it further**
 
-- [06 · Prepare a handoff](https://github.com/j3w1/theme/wiki/06-Prepare-a-handoff)
-- [07 · Use the Figma bridge](https://github.com/j3w1/theme/wiki/07-Use-the-Figma-bridge)
-- [08 · Check results and changes](https://github.com/j3w1/theme/wiki/08-Check-results-and-changes)
-- [09 · Help and glossary](https://github.com/j3w1/theme/wiki/09-Help-and-glossary)
+- [Figma bridge](https://github.com/j3w1/theme/wiki/Figma-bridge)
+- [Ports](https://github.com/j3w1/theme/wiki/Ports)
+
+**Trust the result**
+
+- [Accessibility](https://github.com/j3w1/theme/wiki/Accessibility)
+- [Verification](https://github.com/j3w1/theme/wiki/Verification)
+- [Versioning](https://github.com/j3w1/theme/wiki/Versioning)
+
+**Work on it**
+
+- [Contributing](https://github.com/j3w1/theme/wiki/Contributing)
+- [Troubleshooting](https://github.com/j3w1/theme/wiki/Troubleshooting)
 
 ---
 
-[Open the live theme ↗](https://j3w1.github.io/theme/)
+- [Visual reference ↗](https://j3w1.github.io/theme/)
+- [Repository ↗](https://github.com/j3w1/theme)

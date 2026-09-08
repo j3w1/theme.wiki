@@ -1,5 +1,5 @@
 ---
 
-**j3w1 Theme · Usage manual** · [Home](https://github.com/j3w1/theme/wiki/Home) · [Help](https://github.com/j3w1/theme/wiki/09-Help-and-glossary) · [Live reference](https://j3w1.github.io/theme/) · [Report a problem](https://j3w1.github.io/theme/report/)
+**j3w1 UI Theme Spec** · [Documentation home](https://github.com/j3w1/theme/wiki/Home) · [Glossary](https://github.com/j3w1/theme/wiki/Glossary) · [Troubleshooting](https://github.com/j3w1/theme/wiki/Troubleshooting) · [Visual reference ↗](https://j3w1.github.io/theme/) · [Report a problem ↗](https://j3w1.github.io/theme/report/)
 
-Plain-language guidance for the delivered toolset. The project's specification defines the exact design rules. Check the site's build and execution report for current evidence.
+This wiki explains how to use the theme. The pinned repository — `tokens/`, `spec/` and the generated `exports/` — is the source of truth for every value and rule; the website is confirmation only. Pin a revision before you read anything. MIT for code and tokens, CC BY 4.0 for specification prose.
