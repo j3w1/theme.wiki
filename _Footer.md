@@ -1,5 +1,3 @@
----
+[Wiki home](https://github.com/j3w1/theme/wiki/Home) · [Agent workflow](https://github.com/j3w1/theme/wiki/Agent-integration) · [Portal](https://j3w1.github.io/theme/) · [Vue demo](https://j3w1.github.io/theme/demo/) · [v1.1.0 release](https://github.com/j3w1/theme/releases/tag/v1.1.0)
 
-**j3w1 UI Theme Spec** · [Documentation home](https://github.com/j3w1/theme/wiki/Home) · [Glossary](https://github.com/j3w1/theme/wiki/Glossary) · [Troubleshooting](https://github.com/j3w1/theme/wiki/Troubleshooting) · [Visual reference ↗](https://j3w1.github.io/theme/) · [Report a problem ↗](https://j3w1.github.io/theme/report/)
-
-This wiki explains how to use the theme. The pinned repository — `tokens/`, `spec/` and the generated `exports/` — is the source of truth for every value and rule; the website is confirmation only. Pin a revision before you read anything. MIT for code and tokens, CC BY 4.0 for specification prose.
+This handbook explains consumption of v1.1.0. The pinned repository's tokens, specification, implementation contracts and evidence remain authoritative. The live site may advance; keep your application's pin explicit. Preserve the material's [license notices](https://github.com/j3w1/theme/blob/v1.1.0/LICENSE.md).

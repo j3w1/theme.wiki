@@ -24,7 +24,7 @@ Every required role must end up in exactly one of four buckets: mapped, explicit
 
 ## Fallbacks by host capability
 
-Answers for the cases that come up first, from [`spec/portability.md`](https://github.com/j3w1/theme/blob/v0.1.0/spec/portability.md):
+Answers for the cases that come up first, from [`spec/portability.md`](https://github.com/j3w1/theme/blob/v1.1.0/spec/portability.md):
 
 | The host… | Do this |
 | --- | --- |
@@ -64,7 +64,7 @@ If the catalogue has no verified port for your target, that is an honest gap. Tr
 
 ## Anatomy of a port
 
-A port is created under `ports/<slug>/` only when implementation work begins, from [`templates/port/`](https://github.com/j3w1/theme/tree/v0.1.0/templates/port):
+A port is created under `ports/<slug>/` only when implementation work begins, from [`templates/port/`](https://github.com/j3w1/theme/tree/v1.1.0/templates/port):
 
 | File | Contents |
 | --- | --- |
@@ -77,11 +77,11 @@ A port is created under `ports/<slug>/` only when implementation work begins, fr
 
 Each classification in `capabilities.json` must agree with `mapping.json` and belong to a supported surface; inherited, unsupported, out-of-scope and not-implemented roles must stay unmapped. Without that file the older mapping contract still applies, but the explorer will report unclassified unmapped roles and missing pins.
 
-The generator writes `exports/port-capabilities.json`, which is digest-covered and included in task kits. Consumers fetch it at their own pinned revision. Full rules: [`ports/README.md`](https://github.com/j3w1/theme/blob/v0.1.0/ports/README.md).
+The generator writes `exports/port-capabilities.json`, which is digest-covered and included in task kits. Consumers fetch it at their own pinned revision. Full rules: [`ports/README.md`](https://github.com/j3w1/theme/blob/v1.1.0/ports/README.md).
 
 ## Starting a port
 
-1. Read [`spec/portability.md`](https://github.com/j3w1/theme/blob/v0.1.0/spec/portability.md) and [`ports/README.md`](https://github.com/j3w1/theme/blob/v0.1.0/ports/README.md).
+1. Read [`spec/portability.md`](https://github.com/j3w1/theme/blob/v1.1.0/spec/portability.md) and [`ports/README.md`](https://github.com/j3w1/theme/blob/v1.1.0/ports/README.md).
 2. Copy `templates/port/` to `ports/<slug>/` and work through `CHECKLIST.md`.
 3. Inspect the target first. Write down which surfaces it can express before you map anything.
 4. Map roles to native keys using resolved token values only. Never invent an approximation for something the host cannot do — that is an `unsupported` entry.
@@ -89,7 +89,7 @@ The generator writes `exports/port-capabilities.json`, which is digest-covered a
 6. Ship as `experimental`. Only a real import with matching evidence earns `verified`.
 7. Document installation, scope and rollback for a user who wants to undo it.
 
-For web frameworks rather than native applications, the equivalent work is in [Web integration](https://github.com/j3w1/theme/wiki/Web-integration#frameworks-and-utility-css).
+For web frameworks rather than native applications, the equivalent work is in [Web integration](https://github.com/j3w1/theme/wiki/Web-integration#existing-frameworks-and-css-only-mapping).
 
 ### Private or licensed targets
 

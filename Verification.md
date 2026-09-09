@@ -1,122 +1,70 @@
-**How to read a result from this project without assuming it proves more than it does — and how to produce one yourself.**
+# Verify the component and the application
 
-Contents: [Two different ledgers](#two-different-ledgers) · [The words](#the-words-and-what-they-cost) · [Reading a record](#reading-one-evidence-record) · [Freshness](#freshness-and-staleness) · [Running the checks](#running-the-checks-yourself) · [Comparing releases](#comparing-two-published-revisions) · [What automation cannot say](#what-automation-cannot-say)
+Upstream evidence tells you what happened for a particular package, source set and environment. It does not prove that every application adopting it behaves correctly.
 
-## Two different ledgers
+## Release evidence for v1.1.0
 
-Confusing these two is the most common misreading of this project.
+The [release](https://github.com/j3w1/theme/releases/tag/v1.1.0) links the [successful deployment workflow](https://github.com/j3w1/theme/actions/runs/34280735665) and preserves these results:
 
-| | Coverage ledger | Verification report |
-| --- | --- | --- |
-| Answers | "Does this exist in the sources?" | "What actually happened when it ran?" |
-| Contains | `specified`, `demonstrated`, `testImplemented` | per-test outcomes, per-component summaries, environments |
-| Lives in | `exports/coverage.json`, the README table, each component JSON | [the published report](https://j3w1.github.io/theme/verification/) |
-| Proves execution | **No** | Yes, within its recorded scope |
-
-No source coverage boolean proves execution, and none of them proves WCAG conformance.
-
-## The words, and what they cost
-
-| Word | Means | Does **not** mean |
-| --- | --- | --- |
-| **Specified** | The written specification validates | Anything renders |
-| **Demonstrated** | A maintained example renders every declared variant | It was tested |
-| **Test implemented** | A browser test exists | It ran, or it passed |
-| **Passed** | The named check passed within its recorded scope | Every browser, device or user succeeds |
-| **Failed** | The named check found a problem | The component is unusable |
-| **Skipped** | Deliberately left out of that run, with a reason | It passes |
-| **Not run** | No completed check exists | It fails |
-| **Stale** | Earlier evidence no longer establishes a pass for the current source or artifact | The outcome was retracted |
-| **Not applicable** | The check does not apply, with a reason | It was avoided |
-| **Verified** | Reserved for this repository's evidence records, backed by a real import | A consumer's implementation conforms |
-
-`tested` survives in the exports as a compatibility alias for `testImplemented`, with its original file-existence meaning. It has never meant "passed". A consumer says **implemented**, plus deviations.
-
-## Reading one evidence record
-
-Every browser test carries an explicit `verification` annotation, and evidence schema version 1 records:
-
-| Field | Why it matters |
+| Gate | Recorded result |
 | --- | --- |
-| method | Automated or manual — a manual claim needs a recorded protocol |
-| category, component | What was under test |
-| states, variants covered | **An empty list means unspecified, never "all"** |
-| browser and version, OS | A record from one engine never implies another |
-| viewport, profile, density, JavaScript setting | The initial configuration; a test that switches them says so in its scope |
-| run or protocol reference | Where the supporting record is |
+| Source validation, generated drift and build | Passed |
+| Source tests | 110 passed |
+| Distribution tests | 12 passed |
+| Packed consumers across Chromium, Firefox and WebKit | 63 passed |
+| Specification browser suite | 234 passed, 134 scoped skips |
+| Verification-report generation and consistency | Passed |
+| GitHub Pages deployment | Passed |
+| Selected public-file readback | 606 files matched the tested artifact |
+| Live application protocol | All 31 Vue destinations at desktop/narrow/zoom widths, choices, Kanban focus, command search and record flows passed |
 
-The shared evidence fixture records the actual browser/OS and final viewport, plus the page root's declared profile and density at test completion. An absent declaration is recorded as `not-declared` rather than guessed, and an unavailable page context is reported explicitly. These fields describe the page, not every nested specimen.
+These are recorded release results, not a permanent statement about a later live deployment. Use the attached evidence and digests to establish identity. Local Windows timing failures were retained separately from the successful complete Linux CI runs.
 
-Matrix presence is **rendering coverage only**. A state matrix showing a disabled appearance is not evidence that any application implements disabling.
+## Which attachment answers which question?
 
-Every non-pass carries a reason. Skipped, failed, not run and not applicable are four different outcomes, not shades of the same one.
+| Release attachment | What it establishes |
+| --- | --- |
+| `release.json` | Package name/version, archive length and digests |
+| `ui-consumer-evidence.json` | Packed-consumer outcomes, environments and package/protocol identities |
+| `specification-evidence.json` | Actual specification test records and run reference |
+| `verification-subject.json` | Artifact/source identity for the tested specimens |
+| `delivery-provenance.json` | Connection between revision, tag, CI run and artifact digests |
+| `live-readback.json` | Selected public bytes compared with the tested deployment artifact |
+| `live-browser.json` | Actual public portal/demo flow checks and limits |
+| `agent-consumer-report.json` and `agent-consumer-app.zip` | An isolated app authored using the installed public copy CLI and exercised against the same archive |
 
-## Freshness and staleness
+The isolated consumer was authored by the implementation agent. It is not an independent acceptance review. Automated browser coverage is not a manual screen-reader or physical-device pass.
 
-A record can be correct and no longer current. Freshness compares both the tested artifact's digest and a conservative source fingerprint covering the contract sources, schemas, generators, site code, tests, agent guidance, CI configuration and the package lockfile.
+## Evidence vocabulary
 
-Any change in that set invalidates the claim — which means an unrelated change can invalidate more evidence than strictly necessary. That is the intended trade: over-invalidating is safe, under-invalidating is not. A stale record keeps its actual outcome and stops being a current pass.
+| Term | Meaning |
+| --- | --- |
+| Implemented | A maintained implementation exists |
+| Demonstrated | A maintained example renders |
+| `testImplemented` / compatibility alias `tested` | A test exists; this is not a passing execution |
+| Passed | A named protocol completed its assertions for the recorded subject/environment |
+| Skipped | That run did not exercise the check, with its recorded scope/reason |
+| Stale | An earlier record no longer identifies the current source/artifact/protocol |
+| Unknown / unavailable | There is insufficient evidence for the claim |
 
-## Running the checks yourself
+Component maturity and inventory coverage do not replace execution records. A source or protocol change can make previous evidence stale without making the historical result false.
 
-From a checkout on Node 24, after `npm ci`:
+## Test your application's real flows
 
-```sh
-npm run validate                     # sources: manifest, decisions, tokens, docs, spec, contrast, ports, references
-npm run generate                     # rewrite every generated artifact
-npm run check                        # CI mode: generated artifacts must be current, no orphans
-npm test                             # node --test over sources and exports
-npm run build && npm run test:dist   # the site under /theme/, base paths, consistency
-npm run test:browser                 # keyboard, axe, reflow, motion, no-JS, enhancements, print
-```
+- Check native successful form values, required validation, reset and disabled states; do not add duplicate hidden values.
+- Operate themed choices through visible options and keyboard keys. Hidden native `selectOption` is not popup coverage.
+- Verify keyboard order, focus rings, dialogs, Escape and opener focus return.
+- Test errors, busy/success recovery and preservation of entered values where applicable.
+- Exercise repeated instances, unique IDs, dynamic options/children and unmount/remount.
+- Check narrow layout, text zoom, reduced motion, forced colors and real backgrounds for contrast.
+- Test your backend and authorization separately; the synthetic demo provides neither.
 
-Then the execution-evidence gates:
+Record actual environment and limits. Perform manual accessibility and device checks appropriate to your product; do not infer them from automated scans.
 
-```sh
-npm run verification:report
-npm run verification:check
-npm run test:verification
-```
+## Repository checks versus consumer checks
 
-Finish the build before starting the browser tests. If another checkout is already testing, pick a free port first — the browser suites default to 4173 and share one server configuration:
+Theme contributors run the repository's complete check loop from [Contributing](Contributing), including source/generation/drift, Node tests, build/dist, browser and verification-report checks. Package fixtures add `ui:consumers`, `test:ui` and `ui:report`. These verify upstream artifacts.
 
-```powershell
-$env:PW_PORT = '4174'; npm run test:browser
-```
+A consumer instead runs its own application checks against the pinned package/copies/mapping and records its canonical lock and deviations. Do not claim the app is verified because upstream CI is green.
 
-```sh
-PW_PORT=4174 npm run test:browser
-```
-
-Run records belong in the ignored `test-results/` and the published `dist/verification/` — never in the committed deterministic exports.
-
-When you report on a run, **separate the checks that passed from the checks you did not run.** "All green" for a suite you skipped is the failure mode this whole vocabulary exists to prevent.
-
-## Comparing two published revisions
-
-The [release comparison](https://j3w1.github.io/theme/releases/) compares two published revisions from a reviewed catalogue that pins every tag to its dereferenced full commit and distinguishes a release from a published checkpoint. Choose a before and after revision and a profile, then open a prepared pair — only prepared pairs are published, and typing an arbitrary revision into a URL does not create a report.
-
-```sh
-npm run release:compare -- --from v0.1.0 --to <full-commit> --out ../release-comparison
-```
-
-Both arguments accept only release tags or full commits. The output is JSON and Markdown migration reports plus reconstructed before/after specimens.
-
-The reports distinguish value, alias, status/decision, component/state, portability and appearance-source changes. Two phrases to read precisely:
-
-- **"Known affected"** means a declared dependency or contract changed. It is not an observed application regression.
-- **Unregistered consumers remain unknown**, and an empty port catalogue stays empty. Absence of a listed consumer is not evidence that nothing broke.
-
-The visual frames are reconstructed references: both sides at 640×480, comfortable density, LTR, static motion endpoints, no historical JavaScript and no remote assets. They are not historical runtime evidence, and the report says so itself. Fonts depend on the machine that rendered them.
-
-A **checkpoint** is a recorded source copy. It is not automatically a release and it approves nothing.
-
-## What automation cannot say
-
-An axe run and a contrast report are useful evidence about specified colours and reference markup. Neither can tell you that a real user can complete a task.
-
-Specifically not proven by anything in this repository: that your application is accessible, that a component works on an engine nobody ran it on, that a screen reader announces your flow sensibly, or that a design survives contact with your content. Those need their own work, and — if you want to claim them — their own recorded protocol and environment.
-
----
-
-Next: [Versioning](https://github.com/j3w1/theme/wiki/Versioning) · [Accessibility](https://github.com/j3w1/theme/wiki/Accessibility) · [Contributing](https://github.com/j3w1/theme/wiki/Contributing)
+Sources: [accessibility contract](https://github.com/j3w1/theme/blob/v1.1.0/spec/accessibility.md), [consumption guide](https://github.com/j3w1/theme/blob/v1.1.0/docs/ui-consumption.md).

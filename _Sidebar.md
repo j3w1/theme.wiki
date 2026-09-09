@@ -1,37 +1,38 @@
-### j3w1 UI Theme Spec
+## j3w1/theme · v1.1.0
 
-**[Documentation home](https://github.com/j3w1/theme/wiki/Home)**
+### Start using the theme
 
-**Orientation**
-
+- [Home](https://github.com/j3w1/theme/wiki/Home)
+- [Quick start](https://github.com/j3w1/theme/wiki/Quick-start)
 - [Concepts](https://github.com/j3w1/theme/wiki/Concepts)
-- [Glossary](https://github.com/j3w1/theme/wiki/Glossary)
+- [Portal and Vue demo](https://github.com/j3w1/theme/wiki/Portal-and-demo)
 
-**Use the theme**
+### For agents
 
-- [Web integration](https://github.com/j3w1/theme/wiki/Web-integration)
-- [Agent integration](https://github.com/j3w1/theme/wiki/Agent-integration)
-- [Tokens](https://github.com/j3w1/theme/wiki/Tokens)
-- [Components](https://github.com/j3w1/theme/wiki/Components)
-- [Forms](https://github.com/j3w1/theme/wiki/Forms)
+- [How agents consume the theme](https://github.com/j3w1/theme/wiki/Agent-integration)
+- [Copyable agent prompts](https://github.com/j3w1/theme/wiki/Agent-prompts)
+- [Package and copy workflows](https://github.com/j3w1/theme/wiki/Package-and-copy)
 
-**Take it further**
+### Build an application
 
-- [Figma bridge](https://github.com/j3w1/theme/wiki/Figma-bridge)
-- [Ports](https://github.com/j3w1/theme/wiki/Ports)
+- [Vue 3 JavaScript](https://github.com/j3w1/theme/wiki/Vue-integration)
+- [HTML, React, Astro and mapping](https://github.com/j3w1/theme/wiki/Web-integration)
+- [All 67 components](https://github.com/j3w1/theme/wiki/Components)
+- [Themed controls](https://github.com/j3w1/theme/wiki/Themed-controls)
+- [Forms and recovery](https://github.com/j3w1/theme/wiki/Forms)
 
-**Trust the result**
+### Design and compatibility
 
+- [Tokens and customization](https://github.com/j3w1/theme/wiki/Tokens)
 - [Accessibility](https://github.com/j3w1/theme/wiki/Accessibility)
-- [Verification](https://github.com/j3w1/theme/wiki/Verification)
-- [Versioning](https://github.com/j3w1/theme/wiki/Versioning)
+- [Native ports](https://github.com/j3w1/theme/wiki/Ports)
+- [Figma Variables bridge](https://github.com/j3w1/theme/wiki/Figma-bridge)
 
-**Work on it**
+### Ship and maintain
 
-- [Contributing](https://github.com/j3w1/theme/wiki/Contributing)
+- [Verification and evidence](https://github.com/j3w1/theme/wiki/Verification)
+- [Versioning and upgrades](https://github.com/j3w1/theme/wiki/Versioning)
 - [Troubleshooting](https://github.com/j3w1/theme/wiki/Troubleshooting)
-
----
-
-- [Visual reference ↗](https://j3w1.github.io/theme/)
-- [Repository ↗](https://github.com/j3w1/theme)
+- [Licensing and fonts](https://github.com/j3w1/theme/wiki/Licensing)
+- [Contributing](https://github.com/j3w1/theme/wiki/Contributing)
+- [Glossary](https://github.com/j3w1/theme/wiki/Glossary)

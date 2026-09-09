@@ -1,93 +1,62 @@
-**Find the right role, understand what it is allowed to do, and hand its name to someone else.** For designers, developers and anyone reviewing a decision about colour, spacing or type.
+# Tokens, typography and customization
 
-Contents: [Naming](#how-a-role-is-named) · [Three ways to look one up](#three-ways-to-look-a-role-up) · [Choose by purpose](#choose-by-purpose-not-by-appearance) · [The ladders](#the-two-ladders-you-will-use-most) · [Non-colour tokens](#non-colour-tokens) · [Contrast](#contrast) · [Handing a role to someone](#handing-a-role-to-someone-else)
+Use semantic roles from the pinned release. The package already supplies component styling; application layout and supported host mappings use the same token variables.
 
-## How a role is named
+## Find the right value
 
-A role path reads group → subject → variant, and converts mechanically into the other two forms you will meet:
+1. Browse the [token explorer](https://j3w1.github.io/theme/tokens/) to understand names and relationships.
+2. Read [resolved tokens at v1.1.0](https://github.com/j3w1/theme/blob/v1.1.0/exports/tokens.resolved.json) for actual values, eligibility and alias dependencies.
+3. Use [token usage](https://github.com/j3w1/theme/blob/v1.1.0/exports/token-usage.json) to see declared component/port references. Missing consumers are unknown, not proven unused.
+4. Consult the selected component contract for the roles assigned to each state.
 
-| Form | Example |
+Load `@j3w1/ui/tokens.css` for package use, the bundle's `tokens.css` for copied components, or pinned `exports/tokens.css` for canonical CSS-variable mapping. Avoid mixing revisions.
+
+## True Black / Rose role guide
+
+| Purpose | Role |
 | --- | --- |
-| Role path (spec, JSON, conversation) | `color.action.primary.hover-bg` |
-| CSS custom property | `--color-action-primary-hover-bg` |
-| Key in `exports/tokens.resolved.json` | `"color.action.primary.hover-bg"` |
+| Page canvas | `color.surface.canvas` |
+| Panel or card | `color.surface.default` |
+| Navigation chrome | `color.surface.chrome` |
+| Floating/raised layer | `color.surface.raised` and the component's overlay roles |
+| Ordinary UI text | `color.text.default` |
+| Bright emphasis | `color.text.bright` |
+| Reading text / near-white title treatment where specified | `color.text.prose` |
+| Secondary information | `color.text.muted` |
+| Links | `color.text.link`, `color.text.link-underline`, `color.text.link-hover` |
+| Keyboard focus | The component's focus ring role |
+| Selection | Selection fill and text roles, distinct from focus |
+| Chart marks | The chart contract's series roles; the demo uses red `color.chart.series-2` |
 
-Dots become dashes. Nothing else changes. If you know one form you know all three.
+The current values are in the linked export, not maintained as another palette in this wiki. Red marks interaction; status colors have bounded diagnostic/status uses. Never spread status blue/green/amber into unrelated chrome or primary actions.
 
-`color.primitive.*` is the exception you never consume: those 66 entries are the raw palette, exposed for inspection so you can see what a role is made of. Their eligibility is `blocked`.
+## Application layout with canonical variables
 
-## Three ways to look a role up
-
-**1 · The token explorer** — [j3w1.github.io/theme/tokens/](https://j3w1.github.io/theme/tokens/). Search by path, CSS variable, hex or plain words. Filter by role group, component, part, state, variant, profile, status and surface. Every selected facet must match the same declaration, so combining filters narrows fast and an unknown relationship simply has no match; **Reset filters** starts over. **Permitted roles only** hides what you may not consume — it does not promote anything.
-
-Each role has a persistent page: all profile values, eligibility, pending decisions, alias dependencies, provenance, which components and ports reference it, and its declared contrast pairs. Filter URLs are shareable. The tables stay readable without JavaScript.
-
-**2 · The resolved export** — [`exports/tokens.resolved.json`](https://github.com/j3w1/theme/blob/v0.1.0/exports/tokens.resolved.json), every profile with every alias already resolved. This is what you read programmatically.
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/j3w1/theme/v0.1.0/exports/tokens.resolved.json \
-  | jq '.profiles.default.tokens["color.text.muted"]'
+```css
+.application-panel {
+  background: var(--color-surface-default);
+  color: var(--color-text-default);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-none);
+  padding: var(--space-16);
+  font-family: var(--font-family-mono);
+}
 ```
 
-You get the value, the alias it came from, the description, the status, and the eligibility block with any pending decision IDs.
+This is a non-interactive panel example. `border.default` is decorative and must not become the only boundary of a form control. Use the component's control-border and focus rules for interactive elements.
 
-**3 · The reverse index** — `exports/token-usage.json` answers "what actually uses this role?". It is generated from declared source mappings, not from colour similarity, so a missing consumer means *unknown*, never *unused*. Available on the site's current build; not in `v0.1.0`.
+Keep supported composition classes and API surfaces. Load component CSS after broad resets; scope intentional host overrides. Changing an approved value or design meaning is a consumer deviation, not an official new theme variant. Do not lighten, blend or replace colors ad hoc.
 
-## Choose by purpose, not by appearance
+## Density and typography
 
-Work from the job, not the swatch. "Use the ordinary text role" is a usable instruction; "use whichever pink looks closest" is not, because the role carries scope and restrictions that a colour sample cannot.
+Use `data-density="comfortable"` or `data-density="compact"` on the document or containing element. Density tokens supply the modes; verify actual controls and target sizes in your layout.
 
-A worked example. You need the colour for a secondary caption under a heading.
+The font family is named in [theme.json](https://github.com/j3w1/theme/blob/v1.1.0/theme.json). Font binaries are not bundled. The stack falls back to available monospace fonts; obtain optional fonts from their publishers under their own terms. Honor user text size, zoom, reduced motion and forced-colors settings.
 
-1. Search the explorer for `text`, or open the `color.text.*` group.
-2. Read the descriptions rather than the swatches. `color.text.muted` is "secondary text; the darkest colour permitted for chrome text"; `color.text.subtle` is "metadata, comments, line numbers".
-3. Check the caption size rule in the foundations: `font.size.caption` is only permitted with `text.muted` or lighter.
-4. Check the eligibility action. Both are `use`.
-5. Take the role name — not the hex — into your design note or your CSS.
+## Contrast and eligibility
 
-The trap this avoids: `color.text.accent` and `color.interaction.focus.ring` are both `#e53935`. Using the accent role for a focus ring, or the ring role for a piece of text, produces a UI that looks right today and breaks the moment either role moves. Equal values never imply equal roles.
+Choose roles by permitted use on the actual surface, not just by hex or a single contrast example. Read [the contrast report](https://github.com/j3w1/theme/blob/v1.1.0/exports/contrast.md) and [accessibility contract](https://github.com/j3w1/theme/blob/v1.1.0/spec/accessibility.md). A decorative border and a meaningful control boundary have different requirements.
 
-The other trap: `color.text.accent` is safe on canvas and default surfaces but measures 4.30:1 on `raised` and fails there — `color.text.accent-strong` exists precisely for that case. Roles encode where they are allowed, and the explorer shows it.
+Read `eligibility.action` and `eligibility.decisionIds` at your pin. Use-and-report roles require disclosure; proposed profiles are not deliverable variants. Avoid copying old role counts or pending-decision lists into app policy because they can change between versions.
 
-## The two ladders you will use most
-
-**Surfaces**, darkest to lightest: `desktop` → `canvas` → `chrome` → `sunken` → `default` → `raised` / `overlay`. Plus `input` for form-control fill, `code` and `terminal` for developer surfaces, and `backdrop` for the modal scrim. A port must reproduce the canvas → default → raised → overlay → input ladder or record why it cannot.
-
-**Text**, brightest to quietest: `bright` (headings, emphasis, links) → `prose` (long-form reading) → `default` (interface and body) → `muted` (secondary; the floor for chrome text) → `subtle` (metadata, comments, line numbers) → `disabled`. Then the purpose-built ones: `placeholder`, `accent`, `accent-strong`, `link`, `link-hover`, `link-underline`, and the `on-*` family for text sitting on a fill — `on-selection`, `on-action`, `on-danger`, `on-light`, `inverse`.
-
-When text sits on a fill, use the `on-` role that belongs to that fill. That is the pairing the contrast report measured.
-
-## Non-colour tokens
-
-Colour is the loud part; these carry just as much of the identity.
-
-| Group | What is in it |
-| --- | --- |
-| `border.width.*` | `default` 1px — every border — and `emphasis` 2px for selected indicators, sticky-header rules and invalid borders |
-| `radius.none` | `0px`. The only radius. |
-| `font.family.mono` | One family for chrome, reading and code. Named, not bundled. |
-| `font.size.*` | `ui-sm` 12, `ui-md` 13, `ui-lg` 14, `reading` 15, `code` 13, `terminal` 13, `h1` 20, `h2` 16, `h3` 13, `caption` 11 |
-| `focus.*` | `ring` 1px dashed `#e53935`, `ring-container` 2px solid `#ffa2a7`, and the offsets: −2px controls, −3px containers, −4px inside a 2px invalid border |
-| `motion.duration.*` | `fast` 80ms, `base` 120ms, `slow` 150ms — 150ms is the maximum |
-| `density.*` | `compact` and `comfortable` sets of control height, row height, horizontal padding, icon size and gap |
-| `space.*`, `layout.*`, `breakpoint.*`, `icon.*`, `z.*`, `shadow.floating` | spacing scale, measure and max widths, breakpoints, icon sizing, stacking order |
-
-The type scale is small and deliberate: a 20px h1 in a 13px interface is the whole heading hierarchy. Do not add sizes between the steps.
-
-## Contrast
-
-Every declared pair is measured and published — 856 of them in the current default profile — in [`exports/contrast.md`](https://github.com/j3w1/theme/blob/v0.1.0/exports/contrast.md) and `exports/contrast.json`. That covers the global pairs plus every component's `stateTokens` and declared `contrast[]` entries.
-
-Ratios are never rounded into a pass: `4.4996` displays as 4.50 and fails. Waived pairs carry their reason, and a waiver is only valid for decorative graphics that are never the sole boundary of a control.
-
-The workbench's contrast lab checks a foreground and background live. Keep **Threshold context** on the declared pair unless you know which use you are checking — text and non-text have different floors — and remember that a passing ratio is a property of two colours, not a statement about the interface. See [Accessibility](https://github.com/j3w1/theme/wiki/Accessibility).
-
-## Handing a role to someone else
-
-Give the **role path**, the **profile**, and the **revision** — `color.text.muted`, default profile, `v0.1.0`. Optionally the explorer URL, which carries the filters. That is enough for a developer or an agent to resolve the exact value and its restrictions, and it stays correct if the underlying value ever changes.
-
-Do not hand over a hex code alone, and do not hand over a screenshot as the specification. If the role is one of the five `use-and-report` roles, say so, and name the decision — the implementer has to disclose it.
-
----
-
-Next: [Components](https://github.com/j3w1/theme/wiki/Components) · [Accessibility](https://github.com/j3w1/theme/wiki/Accessibility) · [Web integration](https://github.com/j3w1/theme/wiki/Web-integration)
+Next: [Themed controls](Themed-controls) · [Accessibility](Accessibility) · [Versioning](Versioning).

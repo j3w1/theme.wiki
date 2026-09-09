@@ -26,7 +26,7 @@ The default sample is six variables: `color.surface.default`, `color.text.defaul
 
 If you were hoping to import the whole palette, this is the honest answer: you cannot, through this route, today.
 
-## Step 1 · Generate a pinned payload
+## Step 1 Generate a pinned payload
 
 From a checkout, at an exact revision:
 
@@ -36,11 +36,11 @@ node scripts/figma-bridge.mjs --ref FULL_COMMIT_OR_RELEASE_TAG > payload.json
 
 `--roles` takes an explicit comma-separated role selection if you want something other than the default sample. The command reads Git objects at the resolved full revision — never a moving branch, never the working tree — and records the source and payload digests, the mapping version, the unsupported items and the excluded profiles.
 
-The bridge and this script are on the site's current build; they are not in `v0.1.0`. Instructions and limits: [`spec/figma-bridge.md`](https://github.com/j3w1/theme/blob/91b7ff45c0171bb46d6aaff0fea5ebb4fcbd6fc2/spec/figma-bridge.md) and the [bridge page](https://j3w1.github.io/theme/figma/).
+The bridge and script are included in v1.1.0. Instructions and limits: [`spec/figma-bridge.md`](https://github.com/j3w1/theme/blob/v1.1.0/spec/figma-bridge.md) and the [bridge page](https://j3w1.github.io/theme/figma/).
 
-## Step 2 · Dry-run, then apply
+## Step 2 Dry-run, then apply
 
-The adapter is [`exports/figma/importer.mjs`](https://j3w1.github.io/theme/exports/figma/importer.mjs), driven through a Figma connector's Variables API route. Pin its download to the same reviewed revision as the instructions you are following, and read the connector's own current instructions first.
+The adapter is [`exports/figma/importer.mjs`](https://raw.githubusercontent.com/j3w1/theme/v1.1.0/exports/figma/importer.mjs), driven through a Figma connector's Variables API route. Pin its download to the same reviewed revision as the instructions you are following, and read the connector's own current instructions first.
 
 ```js
 return await importFigmaVariables(figma, {
@@ -83,6 +83,8 @@ That is the correct behaviour, not a bug. Resolve it deliberately: decide in Fig
 Permission errors, mode errors and API errors stay failures. No team-library publishing permission and no paid-plan capability is assumed by this route.
 
 ## What has actually been verified
+
+The following records the historical bridge exercise described in the repository. It is not a claim that this wiki update re-imported v1.1.0 into Figma; a new target or payload needs its own protocol and receipt.
 
 A real six-variable sample was imported through the connector into a new design draft (Starter/Full access, Plugin API 1.0.0). Actual alias IDs matched. Spacing and radius matched exactly. Colour channels matched the exact float32 representation of the source channels, with no tolerance. An exact re-import changed no IDs. A separately previewed spacing addition was applied and then rolled back. A deliberate manual edit was rejected without overwriting the edit.
 

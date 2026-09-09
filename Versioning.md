@@ -1,82 +1,52 @@
-**What a version number promises, how to pin one, and how to move to the next.**
+# Releases, pinning and upgrades
 
-Contents: [Semver over the contract](#semantic-versioning-over-the-contract-not-the-code) · [Pinning](#pinning) · [Release vs site](#what-is-in-a-release-and-what-is-only-on-the-site) · [Upgrading](#upgrading) · [What a release does not do](#what-a-release-number-does-not-do)
+This handbook targets **v1.1.0**, published with an installable archive and execution evidence. [Release assets and notes](https://github.com/j3w1/theme/releases/tag/v1.1.0) are the starting point for runtime consumption. npm registry publication is a separate owner action; use the archive instructions unless the exact npm version has actually been published.
 
-## Semantic versioning over the contract, not the code
+## What changed
 
-| Bump | Caused by |
+| Baseline | Meaning |
 | --- | --- |
-| **Major** | Removing or renaming a role; changing an approved value or its meaning; removing a component or a state; an incompatible export or lock schema |
-| **Minor** | New roles, components, states, variants or profiles; promoting `proposed` to `approved` |
-| **Patch** | Prose, generation, test and site fixes; evidence updates |
+| `v0.1.0` | Historical specification release; do not follow its old palette or inventory claims for a new 1.1.0 integration |
+| `v1.0.0` | Immutable major-version baseline introducing True Black / Rose, the portal and official package work |
+| `v1.1.0` | Published additive themed-control correction, full-width command search and complete package/copy distribution |
 
-Every global appearance change gets a changelog entry and a downstream impact note. Read those notes: they are written for the person who has to decide whether an upgrade touches their product.
+Do not retarget old pins. The [True Black / Rose migration](https://github.com/j3w1/theme/blob/v1.1.0/docs/true-black-rose-migration.md) and [changelog](https://github.com/j3w1/theme/blob/v1.1.0/CHANGELOG.md) explain the design changes. A tag, public release assets, npm publication and successful deployment are separate things; check the artifact you intend to consume.
 
-Releases are tags. Consumers pin them. The current release is **`v0.1.0`**; work since then is under **Unreleased** in [`CHANGELOG.md`](https://github.com/j3w1/theme/blob/91b7ff45c0171bb46d6aaff0fea5ebb4fcbd6fc2/CHANGELOG.md).
-
-## Pinning
-
-A revision is a release tag or a full 40-character commit SHA. Never a branch, never "latest", in any URL, for any consumer.
+## Resolve a tag correctly
 
 ```sh
-git ls-remote https://github.com/j3w1/theme refs/tags/v0.1.0
-# 328076217d2728ee7dc2aea01c2f71452dbfc9c5  refs/tags/v0.1.0^{}
+git ls-remote https://github.com/j3w1/theme.git 'refs/tags/v1.1.0*'
 ```
 
-Record the tag **and** the dereferenced commit. Use the same revision for every file you read — mixing revisions is a contract violation, and `exports/digests.json` exists so you can prove you did not.
+For an annotated tag, the `refs/tags/v1.1.0^{}` entry is the underlying commit. Record that full commit rather than the tag-object ID. The HTTP equivalent starts at [the Git ref API](https://api.github.com/repos/j3w1/theme/git/ref/tags/v1.1.0); follow tag objects until reaching the commit.
 
-Raw file base: `https://raw.githubusercontent.com/j3w1/theme/<rev>/`.
+Use one tag/full revision in every source URL. Branch names and floating latest URLs are not consumption pins. The live website may advance after your integration; your pinned package and contracts do not automatically advance with it.
 
-## What is in a release, and what is only on the site
+## Upgrade a package consumer
 
-This distinction matters more than usual right now, so it is worth stating plainly.
+1. Record the existing version, archive/lock identity, canonical revision and deviations.
+2. Review target release notes, migration instructions and changed contracts.
+3. Install the new archive in a clean fixture and exercise the components used by your app.
+4. Update token CSS, component styles and runtime together. Remove conflicting copies of an older registration.
+5. Check labels, validation, `FormData`, reset, disabled/read-only states, choices, dialogs, focus, reflow and lifecycle in the real app.
+6. Update the package lock and canonical integration record together. Preserve required notices and disclosures.
 
-`v0.1.0` (commit `3280762`, September 2026) contains the theme itself: `theme.json`, `tokens/`, `spec/`, `agents/consume.md`, `schemas/`, `templates/`, and these exports —
+For copies, generate into a new directory and review the complete closure against your locally modified files. The CLI deliberately refuses to overwrite an existing destination. Keep a known-good version and the application's normal rollback path.
 
+For mapped hosts, compare semantic role assignments and supported surfaces, then regenerate the host artifact and test a real import. A successful parser run is not an import test.
+
+## Compare contracts deliberately
+
+From a checkout with dependencies and the compared refs available:
+
+```sh
+npm run release:compare -- --from v0.1.0 --to v1.1.0 --out ../theme-comparison
 ```
-exports/theme.compact.md      exports/theme.full.md
-exports/tokens.resolved.json  exports/tokens.css
-exports/components/*.json     exports/components/*.brief.txt
-exports/contrast.json         exports/contrast.md
-exports/coverage.json         exports/digests.json
-exports/llms.txt
-```
 
-Everything an integrator or an agent needs is in that list.
+Inspect value, alias, status/decision, component/state, portability and appearance-source differences. Known affected consumers are declared mappings, not observed production failures; unregistered consumers stay unknown.
 
-The tooling built after the tag is **not** in it: the component workbench, the token usage explorer, standalone recipes, the task-kit builder and CLI, the form builder, the validation-and-recovery pattern, the Figma Variables bridge, the release comparison, the port capability explorer, the verification report and the issue-draft composer. Nor are the exports they generate — `token-usage.json`, `port-capabilities.json`, `recipes/`, `figma/`, `forms/`, `patterns/`, `task-inputs.json`.
+## What a version does not promise
 
-Those are live on [the site](https://j3w1.github.io/theme/), which is built from an unreleased revision and discloses the commit it was built from. So:
+A release does not approve a proposed profile, erase pending decisions, certify your app, or make every port verified. Read the exact contracts and evidence. The package's API declarations, implementation availability and actual execution results remain distinct.
 
-- **Using the browser tools?** Just use the site. It is confirmation and diagnosis; nothing you build depends on which commit rendered it.
-- **Using a CLI or an export that only exists after the tag?** Take the full commit the site discloses, and pin *that*. A full commit is a legitimate revision; a branch name is not, and the prohibition on `main` does not relax because a feature is unreleased.
-- **Shipping an integration?** Pin `v0.1.0` unless you specifically need something newer, and record which you chose.
-
-## Upgrading
-
-Upgrading is deliberate work, not a dependency bump. There is no auto-update, no dependency graph and no install step.
-
-1. Read the changelog entries between your revision and the target, and their downstream impact notes.
-2. If both revisions are in the published catalogue, run the [release comparison](https://j3w1.github.io/theme/releases/) or the CLI:
-   ```sh
-   npm run release:compare -- --from v0.1.0 --to <full-commit> --out ../release-comparison
-   ```
-   It separates value, alias, status/decision, component/state, portability and appearance-source changes. Remember that "known affected" means a declared contract changed — not that anything was observed to break — and that unregistered consumers stay unknown.
-3. Re-fetch every export you use at the new revision, and re-check the digests.
-4. Update `theme.lock.json`: `ref`, `revision`, `version`, `exports`.
-5. Re-run your own checks, and re-emit your deviation report. A deviation that was accurate against the old revision may not be accurate against the new one — including your pending-decision disclosures, since a decision may have been accepted.
-
-An optional `--migrations` file, following the generated `release-migration` schema, names both commits and any explicit role renames. Equal values alone never imply a rename; a rename has to be declared.
-
-## What a release number does not do
-
-- It does not approve a profile. `extended` stays `proposed` and blocked for delivery no matter what the version says.
-- It does not promote a pending role. The five `use-and-report` roles still carry D-007 and D-008.
-- It does not certify a consumer's implementation.
-- It does not make a checkpoint a release. A published commit checkpoint is a recorded source copy and nothing more.
-
-Approval happens in one place only: an accepted entry in [`spec/decisions.md`](https://github.com/j3w1/theme/blob/v0.1.0/spec/decisions.md), changed by the owner. See [Contributing](https://github.com/j3w1/theme/wiki/Contributing).
-
----
-
-Next: [Verification](https://github.com/j3w1/theme/wiki/Verification) · [Agent integration](https://github.com/j3w1/theme/wiki/Agent-integration) · [Contributing](https://github.com/j3w1/theme/wiki/Contributing)
+Next: [Quick start](Quick-start) · [Verification](Verification) · [Agent integration](Agent-integration).

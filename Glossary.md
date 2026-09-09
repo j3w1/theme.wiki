@@ -10,7 +10,7 @@
 | **Brief** | `exports/components/<id>.brief.txt` — one component's contract as plain text, for a small context budget. |
 | **Build** | One deployment of the site, made from one revision, and disclosing which. |
 | **Checkpoint** | A recorded source copy in the release catalogue. Not automatically a release, and it approves nothing. |
-| **Component** | One reusable interface part with a specified contract: variants, states, token map, contrast pairs, anatomy, keyboard, ARIA. 48 are specified. |
+| **Component** | One reusable interface part with a specified contract: variants, states, token map, contrast pairs, anatomy, keyboard, ARIA. 67 entries have official implementations in v1.1.0. |
 | **Composed specimen** | Several components assembled — settings panel, administrative form, filterable table, i3 window frame. |
 | **Contrast ratio** | The measured relationship between two resolved sRGB colours. Never rounded into a pass. |
 | **Coverage ledger** | Source facts: specified, demonstrated, test implemented. Not execution results. |
@@ -57,7 +57,7 @@
 | **Test implemented** | A browser test exists. Not that it ran. Not that it passed. |
 | **Tested** | A compatibility alias for `testImplemented`, with its original file-existence meaning. Never a pass. |
 | **Token** | A named design value. |
-| **Use-and-report** | An eligibility action: usable in the approved default profile, but its pending decision IDs must be disclosed. Five roles today. |
+| **Use-and-report** | An eligibility action: usable in the approved default profile, but its pending decision IDs must be disclosed. Read the pinned usage index for the applicable roles and decisions. |
 | **Variant** | A supported version of a component — a button's primary, secondary, tertiary, destructive. |
 | **Verified** | Reserved for this repository's evidence, backed by a real import with matching evidence and a current digest. Consumers say **implemented** instead. |
 | **Waiver** | A recorded exemption for a declared contrast pair, valid only for decorative graphics that are never the sole boundary of a control. |
@@ -66,3 +66,15 @@
 ---
 
 Next: [Concepts](https://github.com/j3w1/theme/wiki/Concepts) · [Troubleshooting](https://github.com/j3w1/theme/wiki/Troubleshooting) · [Home](https://github.com/j3w1/theme/wiki/Home)
+
+## Official implementation terms
+
+| Term | Meaning |
+| --- | --- |
+| Package mode | Import an installed pinned runtime; a kit supplies selected contracts/examples and guidance |
+| Copy mode | Incorporate complete component files, including all runtime/style dependencies and notices |
+| Mapping mode | Apply canonical roles to supported host keys; not an automatically generated native port |
+| Custom Element | A registered `j3w1-*` browser element; maintained native children supply its markup semantics |
+| Enhancement root | An explicit mounted element whose existing controls use `enhanceControls(root)` |
+| Package lock | Package-manager dependency identity; separate from canonical `theme.lock.json` |
+| Kit manifest | `kit.json` from the package CLI; requested IDs, mode/framework and dependency metadata |

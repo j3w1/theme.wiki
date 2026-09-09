@@ -1,3 +1,5 @@
+For package-based application forms, start with [Vue integration](Vue-integration), [Themed controls](Themed-controls) and [Package and copy](Package-and-copy). This page explains the broader validation/recovery and bounded form-builder patterns.
+
 **What the theme specifies about validation, error recovery and form composition — and the two local tools that demonstrate it.** For anyone building a form, and anyone reviewing one.
 
 Contents: [The recovery contract](#the-validation-and-recovery-contract) · [Implementing it](#implementing-it) · [Try it](#try-the-workflow-yourself) · [The form builder](#the-reference-form-builder) · [Definitions](#form-definitions) · [Limits](#limits-and-evidence)
@@ -88,7 +90,7 @@ What these tools are not: a production backend, a conditional-logic engine, a dr
 
 Automated protocols cover keyboard submission, summary navigation, correction, value preservation, review, busy and success, plus narrow layout and no-JS content. As everywhere in this project, **a test existing is not a test passing** — read the [verification report](https://github.com/j3w1/theme/wiki/Verification) for actual runs. No manual screen-reader pass is claimed.
 
-Sources: [`spec/form-patterns.md`](https://github.com/j3w1/theme/blob/91b7ff45c0171bb46d6aaff0fea5ebb4fcbd6fc2/spec/form-patterns.md) and [`spec/components/form-builder.md`](https://github.com/j3w1/theme/blob/91b7ff45c0171bb46d6aaff0fea5ebb4fcbd6fc2/spec/components/form-builder.md) on the site's current build.
+Sources: [`spec/form-patterns.md`](https://github.com/j3w1/theme/blob/v1.1.0/spec/form-patterns.md) and [`spec/components/form-builder.md`](https://github.com/j3w1/theme/blob/v1.1.0/spec/components/form-builder.md) at v1.1.0.
 
 ---
 

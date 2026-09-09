@@ -1,4 +1,4 @@
-**Changing the theme itself.** For contributors and for agents working inside this repository. The binding version is [`AGENTS.md`](https://github.com/j3w1/theme/blob/v0.1.0/AGENTS.md) at the revision you are working on — `CLAUDE.md` imports it. Read that; this page orients you.
+**Changing the theme itself.** For contributors and for agents working inside this repository. The binding version is [`AGENTS.md`](https://github.com/j3w1/theme/blob/v1.1.0/AGENTS.md) at the revision you are working on — `CLAUDE.md` imports it. Read that; this page orients you.
 
 If you are applying the theme to another project, you want [Agent integration](https://github.com/j3w1/theme/wiki/Agent-integration) instead.
 
@@ -17,7 +17,7 @@ Material under `references/` is evidence of origin, not authority. Images never 
 
 | Sources — edit these | Generated — never edit |
 | --- | --- |
-| `tokens/`, `spec/`, `ports/<slug>/` inputs, `schemas/*.mjs`, `site/` source, `scripts/` | `exports/`, `schemas/json/`, `site/src/styles/tokens.generated.css`, the README marker blocks |
+| `tokens/`, `spec/`, `ports/<slug>/` inputs, `schemas/*.mjs`, `site/`, `packages/ui/src/`, `apps/demo/`, `scripts/` | `exports/`, `schemas/json/`, `packages/ui/dist/`, `site/src/styles/tokens.generated.css`, the README marker blocks |
 
 Edit the source, then run `npm run generate`. Generated files are committed and drift-checked, so a stale export fails CI.
 
@@ -115,8 +115,22 @@ Every human-visible CSS hex literal the specification UI renders gets its genera
 
 ## Reporting a problem instead
 
-You do not need to be a contributor to file a good issue. Use the [issue draft composer](https://j3w1.github.io/theme/report/) — see [Troubleshooting](https://github.com/j3w1/theme/wiki/Troubleshooting#report-a-problem).
+You do not need to be a contributor to file a good issue. Use the [issue draft composer](https://j3w1.github.io/theme/report/) — see [Troubleshooting](https://github.com/j3w1/theme/wiki/Troubleshooting#report-a-useful-issue).
 
 ---
 
 Next: [Concepts](https://github.com/j3w1/theme/wiki/Concepts) · [Verification](https://github.com/j3w1/theme/wiki/Verification) · [Components](https://github.com/j3w1/theme/wiki/Components)
+
+## Package and demo changes
+
+The official package implements the canonical contract; it is not another token source. Update maintained sources and regenerate complete distributions. Consumers should use [Agent integration](Agent-integration), not this contributor workflow.
+
+For package changes, also run the packed-consumer workflow used in CI:
+
+```sh
+npm run ui:consumers
+npm run test:ui
+npm run ui:report
+```
+
+The three-engine report is distinct from the Chromium specification suite. Release archives are consumable without npm publication; publishing to the npm registry remains an owner release action.
