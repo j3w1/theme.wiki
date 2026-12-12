@@ -1,3 +1,0 @@
-[Wiki home](https://github.com/j3w1/theme/wiki/Home) · [Agent workflow](https://github.com/j3w1/theme/wiki/Agent-integration) · [Portal](https://j3w1.github.io/theme/) · [Vue demo](https://j3w1.github.io/theme/demo/) · [v1.1.0 release](https://github.com/j3w1/theme/releases/tag/v1.1.0)
-
-This handbook explains consumption of v1.1.0. The pinned repository's tokens, specification, implementation contracts and evidence remain authoritative. The live site may advance; keep your application's pin explicit. Preserve the material's [license notices](https://github.com/j3w1/theme/blob/v1.1.0/LICENSE.md).
